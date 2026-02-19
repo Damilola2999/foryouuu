@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgive Me ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in { animation: fadeIn 1s ease-in-out; }
+
+/* Attractive Button Animation */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0px rgba(244,63,94,0.7); }
+  50% { box-shadow: 0 0 25px rgba(244,63,94,0.9); }
+  100% { box-shadow: 0 0 0px rgba(244,63,94,0.7); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Hug Animation */
+@keyframes hug {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.hug-animation { animation: hug 1.8s ease forwards; }
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: 0;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Soft Glow Background */
+.glow-bg {
+  background: radial-gradient(circle at center, rgba(255,182,193,0.4), white 70%);
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-r from-pink-100 via-rose-100 to-red-100 min-h-screen flex items-center justify-center overflow-hidden">
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Apology Card -->
+<div id="apologyCard" class="bg-white shadow-2xl rounded-3xl p-10 max-w-2xl text-center fade-in">
+
+  <h1 class="text-4xl font-bold text-rose-600 mb-6">
+    Here Me Out ~pre ❤️
+  </h1>
+
+  <p class="text-gray-700 text-lg mb-4">
+    Hey, I've made you feel like i wasn't coming from a geninue place. That
+      wasn't my intention, but i understand that impact matters more than intention.
+
+      I respect you and I geninuely value you as a person not for just anything physical or
+      superficial. If my words or energy feel that way I'm sorry.
+  </p>
+  <p class="text-gray-700 text-lg leading-relaxed mb-8">
+      I won't push or force anything. I just wanted to acknowledge it and take responsibility
+      I wish you peace either way
+  </p>
+
+  <p class="text-rose-500 mb-6 animate-bounce">
+    If your heart feels it... click below 
+  </p>
+
+    <button onclick="forgiveMe()" 
+    class="pulse-glow bg-rose-500 hover:bg-rose-600 text-white px-10 py-4 rounded-full text-lg font-semibold transition transform hover:scale-110">
+    Forgive Me, PRECIOUS 
+  </button>
+
+</div>
+
+<!-- Hug Screen -->
+<div id="hugScreen" class="hidden fixed inset-0 bg-white flex flex-col items-center justify-center text-center glow-bg">
+
+  <div class="text-6xl hug-animation">🤗❤️🤗</div>
+
+  <h2 class="mt-6 text-3xl font-bold text-rose-600 fade-in">
+    DAMILOLA ❤️ PRECIOUS
+  </h2>
+
+  <p class="mt-4 text-xl text-gray-600 fade-in">
+    COOLEST FRIENDS EVERRRRR 
+  </p>
+
+</div>
+
+<!-- Slideshow -->
+<div id="slideshowSection" class="hidden fixed inset-0 flex items-center justify-center flex-col glow-bg fade-in">
+
+  <h2 class="text-3xl font-bold text-rose-600 mb-4">
+    EXPERIENCE YOURSELF CUTIE
+  </h2>
+
+  <div class="w-80 h-80 relative overflow-hidden rounded-2xl shadow-2xl">
+
+    <img src="photo.jpg" class="slide absolute w-full h-full object-cover">
+
+    <video class="slide absolute w-full h-full object-cover hidden" autoplay muted loop>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+
+    <video class="slide absolute w-full h-full object-cover hidden" autoplay muted loop>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+
+  </div>
+
+  <p class="mt-6 text-gray-600 text-lg">
+    Most of the videos i have of you are on snap. 💕
+  </p>
+
+</div>
+
+<script>
+let currentSlide = 0;
+
+function forgiveMe() {
+  document.getElementById("apologyCard").classList.add("hidden");
+  document.getElementById("hugScreen").classList.remove("hidden");
+  document.getElementById("bgMusic").play();
+
+  createConfetti();
+
+  setTimeout(() => {
+    document.getElementById("hugScreen").classList.add("hidden");
+    document.getElementById("slideshowSection").classList.remove("hidden");
+    startSlideshow();
+  }, 3500);
+}
+
+function startSlideshow() {
+  const slides = document.querySelectorAll(".slide");
+  setInterval(() => {
+    slides[currentSlide].classList.add("hidden");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.remove("hidden");
+  }, 3000);
+}
+
+function createConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor =
+      ["#ff4d6d", "#ff8fa3", "#ffc2d1", "#ffb3c6"][Math.floor(Math.random() * 4)];
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(confetti);
+  }
+}
+</script>
+
+</body>
+</html>
